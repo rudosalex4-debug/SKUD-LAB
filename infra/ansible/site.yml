@@ -1,0 +1,111 @@
+- name: Установка административного сервиса
+  hosts: access
+  become: true
+  gather_facts: false
+  vars:
+    tls_dir: "{{ playbook_dir }}/../../tls"
+  tasks:
+    - name: Установить Docker и Compose
+      ansible.builtin.apt:
+        name:
+          - docker.io
+          - docker-compose
+          - openssl
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Включить Docker
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Создать каталог сервиса
+      ansible.builtin.file:
+        path: /opt/skud
+        state: directory
+        mode: '0700'
+
+    - name: Создать каталог Unix-сокета
+      ansible.builtin.file:
+        path: /opt/skud/run
+        state: directory
+        owner: '10001'
+        group: '101'
+        mode: '0750'
+
+    - name: Скопировать конфигурацию
+      ansible.builtin.copy:
+        src: ../docker/
+        dest: /opt/skud/
+        mode: '0644'
+        directory_mode: '0755'
+      register: config
+
+    - name: Скопировать приложение для телефона
+      ansible.builtin.copy:
+        src: ../../mobile/
+        dest: /opt/skud/mobile/
+        mode: '0644'
+        directory_mode: '0755'
+
+    - name: Скопировать ядро
+      ansible.builtin.copy:
+        src: ../../services/access/
+        dest: /opt/skud/access/
+        mode: '0644'
+
+    - name: Создать каталог TLS
+      ansible.builtin.file:
+        path: /opt/skud/tls
+        state: directory
+        mode: '0700'
+
+    - name: Скопировать сертификаты сервера
+      ansible.builtin.copy:
+        src: "{{ tls_dir }}/{{ item }}"
+        dest: "/opt/skud/tls/{{ item }}"
+        mode: '0600'
+      loop: [ca.crt, server.crt, server.key, phone.crt, phone.key]
+      register: certificates
+      no_log: true
+
+    - name: Создать пароли PostgreSQL при первой установке
+      ansible.builtin.shell: |
+        set -eu
+        umask 077
+        echo "DB_ROOT_PASSWORD=$(openssl rand -hex 32)" > .env
+        echo "APP_PASSWORD=$(openssl rand -hex 32)" >> .env
+      args:
+        chdir: /opt/skud
+        creates: /opt/skud/.env
+      no_log: true
+
+    - name: Дождаться базы
+      ansible.builtin.command: docker compose up -d --wait db
+      args:
+        chdir: /opt/skud
+      changed_when: false
+
+    - name: Добавить поддержку телефонов
+      ansible.builtin.shell: docker compose exec -T db psql -v ON_ERROR_STOP=1 -U postgres -d skud < phone.sql
+      args:
+        chdir: /opt/skud
+      changed_when: false
+
+    - name: Собрать Go и запустить контейнеры
+      ansible.builtin.command: docker compose up -d --build
+      args:
+        chdir: /opt/skud
+
+    - name: Перезагрузить настройки Nginx
+      ansible.builtin.command: docker compose exec -T nginx nginx -s reload
+      args:
+        chdir: /opt/skud
+      when: config.changed or certificates.changed
+
+    - name: Дождаться Unix-сокета
+      ansible.builtin.wait_for:
+        path: /opt/skud/run/admin.sock
+        timeout: 90

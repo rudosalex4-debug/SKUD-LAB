@@ -34,3 +34,7 @@ secrets/
 .vscode/
 node_modules/
 __pycache__/
+.local/
+apikey.txt
+*.zip
+*.download

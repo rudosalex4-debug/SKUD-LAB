@@ -1,0 +1,20 @@
+[global]
+keyboard = "en-us"
+country = "ru"
+fqdn = "pve-01.skud.test"
+mailto = "admin@skud.test"
+timezone = "Europe/Moscow"
+root-password-hashed = "${password_hash}"
+root-ssh-keys = ["${public_key}"]
+reboot-on-error = false
+
+[network]
+source = "from-answer"
+cidr = "${ip}/24"
+gateway = "192.168.100.1"
+dns = "192.168.100.1"
+filter.ID_NET_NAME_MAC = "*${mac}"
+
+[disk-setup]
+filesystem = "ext4"
+disk-list = ["sda"]

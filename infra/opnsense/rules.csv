@@ -1,0 +1,14 @@
+sequence,description,interface,action,protocol,source_net,destination_net,destination_port
+1,SKUD-Admin-HTTPS,lan,pass,TCP,192.168.100.1,10.50.10.10,443
+2,SKUD-Admin-SSH,lan,pass,TCP,192.168.100.1,10.50.10.10,22
+3,SKUD-Isolate,lan,block,any,any,10.50.10.0/24,
+4,SKUD-DNS-UDP,opt1,pass,UDP,10.50.10.10,10.50.10.1,53
+5,SKUD-DNS-TCP,opt1,pass,TCP,10.50.10.10,10.50.10.1,53
+6,SKUD-Block-10,opt1,block,any,any,10.0.0.0/8,
+7,SKUD-Block-172,opt1,block,any,any,172.16.0.0/12,
+8,SKUD-Block-192,opt1,block,any,any,192.168.0.0/16,
+9,SKUD-Block-LinkLocal,opt1,block,any,any,169.254.0.0/16,
+10,SKUD-NTP,opt1,pass,UDP,10.50.10.10,any,123
+11,SKUD-HTTPS,opt1,pass,TCP,10.50.10.10,any,443
+12,SKUD-HTTP,opt1,pass,TCP,10.50.10.10,any,80
+13,SKUD-Deny-Rest,opt1,block,any,any,any,
