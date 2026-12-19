@@ -1,0 +1,36 @@
+* { box-sizing: border-box }
+body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: #f3f6fa; color: #152938 }
+header { background: #102b3e; color: white }
+header div, main { width: min(1080px,92%); margin: auto }
+header div, .title { display: flex; align-items: center; gap: 22px }
+header div { padding: 18px 0 }
+header strong { letter-spacing: .1em }
+header span { color: #c3d6e0; font-size: 14px }
+small { margin-left: auto; color: #92ecdc; border: 1px solid #34706e; padding: 2px 10px; border-radius: 12px }
+.title { justify-content: space-between; margin: 38px 0 20px }
+h1 { margin: 0; font-size: clamp(24px,5vw,36px); letter-spacing: -.04em }
+h2 { margin: 42px 0 14px; font-size: 22px }
+form, .scroll { background: white; border: 1px solid #dae3ec; border-radius: 12px }
+form { display: flex; gap: 18px; padding: 24px; align-items: end; flex-wrap: wrap }
+label { flex: 1 1 170px; font-size: 14px; font-weight: 600 }
+label:nth-child(2) { flex-grow: 2 }
+input, button { font: inherit; padding: 11px 15px; border-radius: 7px; border: 1px solid #c7d4df }
+input { width: 100%; margin-top: 6px; font-weight: 400 }
+button { cursor: pointer; color: white; background: #006b63; border-color: transparent; font-weight: 600; font-size: 14px }
+button:hover { filter: brightness(.92) }
+button:disabled { opacity: .5 }
+.light { color: #174259; background: #e8f0f5; padding: 7px 12px }
+.scroll { overflow: auto; margin-bottom: 30px }
+table { width: 100%; text-align: left; border-collapse: collapse; white-space: nowrap }
+th, td { padding: 14px 18px; border-bottom: 1px solid #e6ecf2 }
+th { background: #f8fafc; font-size: 13px; color: #52657a }
+td { font-size: 14px }
+#events td:last-child { font: 12px monospace; color: #546882 }
+.active { color: #00745c }
+.blocked { color: #ae4319 }
+#message { color: #415973; min-height: 23px }
+@media (max-width: 600px) {
+  header span { display: none }
+  form { padding: 16px }
+  form button, label { width: 100%; flex-basis: 100% }
+}

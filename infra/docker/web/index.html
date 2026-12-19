@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>СКУД · Сотрудники</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header><div><strong>СКУД / LAB</strong><span>Администрирование</span><small>mTLS</small></div></header>
+<main>
+  <section class="title">
+    <h1>Сотрудники</h1>
+    <button id="refresh" class="light">Обновить</button>
+  </section>
+  <form id="create">
+    <label>Табельный номер<input name="number" placeholder="A-001" required maxlength="32"></label>
+    <label>Имя и фамилия<input name="name" placeholder="Анна Миронова" required maxlength="120"></label>
+    <label>Код с iPhone<input name="code" inputmode="numeric" pattern="[0-9]{8}" placeholder="Необязательно" maxlength="8" autocomplete="off"></label>
+    <button>Добавить сотрудника</button>
+  </form>
+  <p id="message" role="status"></p>
+  <div class="scroll"><table>
+    <thead><tr><th>ID</th><th>Таб. номер</th><th>Имя и фамилия</th><th>Статус</th><th>Действие</th></tr></thead>
+    <tbody id="users"></tbody>
+  </table></div>
+  <h2>Журнал изменений</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Дата и время</th><th>ID сотрудника</th><th>Действие</th><th>Серийный номер сертификата</th></tr></thead>
+    <tbody id="events"></tbody>
+  </table></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <title>СКУД</title>
+  <script defer src="/phone.js"></script>
+</head>
+<body>
+  <header><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path d="M1 1h21v6H7v18h15v6H1zM14 13h20v6H14z"/></svg>СКУД <span>LAB</span></header>
+  <main>
+    <p id="label">Мой профиль</p>
+    <h1 id="title">Подключение</h1>
+    <section>
+      <span id="caption">Статус</span>
+      <strong id="value">Проверяем связь</strong>
+      <div id="status" hidden></div>
+    </section>
+    <p id="hint" role="status"></p>
+  </main>
+  <footer>
+    <button id="refresh">Обновить</button>
+    <small id="time"></small>
+  </footer>
+</body>
+</html>
